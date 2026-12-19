@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Look up a legal entity and verify its portable business evidence.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; connect-src https://api.gleif.org; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Leivern — Business identity. Verified.</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/ethers.min.js"></script>
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="shell masthead">
+      <a class="brand" href="./" aria-label="Leivern home"><img src="./assets/mark.svg" alt="" width="40" height="40"><span>Leivern</span></a>
+      <nav aria-label="Main navigation"><a href="#lookup">Registry lookup</a><a href="#passport">Evidence passport</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="shell hero-inner">
+        <div class="hero-content">
+          <div class="eyebrow"><span></span> Business evidence passport</div>
+          <h1>Business identity.<br><em>Verified.</em></h1>
+          <p>Look up a legal entity in GLEIF and verify signed evidence for supplier onboarding.</p>
+          <a class="hero-link" href="#lookup">Find an entity <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="specimen" aria-hidden="true">
+          <div class="specimen-top"><span>LEIVERN</span><span>EVIDENCE PASSPORT</span></div>
+          <div class="specimen-emblem"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><img src="./assets/mark.svg" alt=""></div>
+          <div class="specimen-bottom"><span>LEGAL ENTITY IDENTITY</span><span>GLEIF <b>×</b> PRIMUS</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="shell workspace">
+      <section id="lookup" class="section lookup">
+        <div class="section-header"><div><div class="kicker">Public registry</div><h2>Find an entity</h2></div><div class="section-note"><span class="dot"></span> Unsigned GLEIF data</div></div>
+        <form id="lookup-form" novalidate>
+          <label for="lei">Legal Entity Identifier</label>
+          <div class="controls"><input id="lei" name="lei" placeholder="Enter the 20-character LEI" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" aria-describedby="lookup-message"><button id="lookup-button" type="submit">Look up <span aria-hidden="true">↗</span></button></div>
+        </form>
+        <div class="lookup-feedback"><p id="lookup-message" class="message" role="status" aria-live="polite">Enter an LEI to search the registry.</p><button id="example" type="button" class="text-button">Try an example</button></div>
+        <div id="record" class="record" hidden></div>
+      </section>
+      <section id="passport" class="section passport">
+        <div class="section-header"><div><div class="kicker">Signed evidence</div><h2>Evidence passport</h2></div><div class="section-note">Local verification</div></div>
+        <div id="verify-state" class="verify-state" data-state="empty">
+          <div class="status-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h8l4 4v14H5V3h2Zm7 0v5h5M8 13h8m-8 4h6" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+          <div><h3 id="evidence-title">Import a passport</h3><p id="proof-message" role="status" aria-live="polite">Choose a Leivern passport or Primus attestation. Verification happens in this browser.</p></div>
+        </div>
+        <div class="passport-actions">
+          <label class="button file-button" for="proof-file">Import JSON <span aria-hidden="true">↑</span></label>
+          <input type="file" id="proof-file" accept=".json,application/json" aria-describedby="proof-message">
+          <button type="button" id="export" class="outline" disabled>Export passport <span aria-hidden="true">↓</span></button>
+        </div>
+        <div id="evidence" hidden>
+          <div id="claims" class="record signed-record"></div>
+          <ul class="proof-checks" aria-label="Completed verification checks">
+            <li>Signature</li><li>Source and LEI</li><li>Six claims</li>
+          </ul>
+          <div class="policy">
+            <div class="policy-head"><div><div class="kicker">Onboarding rules</div><h3>Eligibility screening</h3></div>
+              <label for="policy-select"><span class="sr-only">Eligibility policy</span><select id="policy-select"><option value="eea">EEA supplier</option><option value="de">Germany supplier</option></select></label>
+            </div>
+            <p id="decision" role="status"></p>
+            <ul id="rules"></ul>
+          </div>
+        </div>
+      </section>
+      <aside class="notice"><img src="./assets/mark.svg" alt="" width="31" height="31"><p>Use signed evidence as one input to onboarding. Leivern does not assess ownership, solvency, or fraud risk.</p></aside>
+    </div>
+  </main>
+  <footer><div class="shell foot"><span>Leivern</span><a href="https://www.gleif.org/" rel="noopener noreferrer">GLEIF</a><a href="https://docs.primuslabs.xyz/" rel="noopener noreferrer">Primus</a></div></footer>
+</body>
+</html>
